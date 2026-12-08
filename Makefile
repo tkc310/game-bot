@@ -8,13 +8,14 @@ ifneq ($(shell command -v mise),)
   UV := mise exec -- uv
 else ifneq ($(shell command -v asdf),)
   VM := asdf
-  UV := uv
+  UV := asdf exec uv
 else
   $(error mise か asdf をインストールしてください（README の「必要なもの」を参照）)
 endif
 
-# uv が .tool-versions の Python を使い、自分で Python をダウンロードしないようにする
-export UV_PYTHON := 3.12
+# uv には .tool-versions で入れた Python のパスを直接渡す
+# (asdf の shims が PATH になくても動くように。パスはコマンド実行時に調べる)
+UV := UV_PYTHON="$$($(VM) which python)" $(UV)
 export UV_PYTHON_DOWNLOADS := never
 
 ARGS ?=
