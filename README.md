@@ -3,14 +3,16 @@
 macOS の「iPhone ミラーリング」に映した iPhone ゲームを、画像認識で自動操作するツールです。
 画面を撮影し、登録したボタン画像（例: リトライボタン）を OpenCV で探して、見つかったらクリックします。
 
-- 言語とツールのバージョン: [mise](https://mise.jdx.dev/)（Python 3.12 と uv を固定）
+- 言語とツールのバージョン: [mise](https://mise.jdx.dev/) または [asdf](https://asdf-vm.com/)（`.tool-versions` で Python 3.12 と uv を固定）
 - Python の依存パッケージ: [uv](https://docs.astral.sh/uv/)（`pyproject.toml` と `uv.lock`）
 - 使っているライブラリ: pyautogui（クリック）、opencv-python（画像認識）、Pillow、pyobjc（ウィンドウ検出）
 
 ## 必要なもの
 
 - macOS 15 以降と、iPhone ミラーリングが使える iPhone（iOS 18 以降）
-- mise（`brew install mise`）
+- mise（`brew install mise`）または asdf（`brew install asdf`）
+  - asdf の場合は、`~/.asdf/shims` を PATH に追加するシェル設定まで済ませておく（[asdf の導入手順](https://asdf-vm.com/guide/getting-started.html)）
+  - 両方入っている場合は mise を使います
 
 ## セットアップ
 
@@ -18,7 +20,7 @@ macOS の「iPhone ミラーリング」に映した iPhone ゲームを、画�
 make setup
 ```
 
-mise で Python と uv が入り、uv で `.venv` に依存パッケージが入ります。
+mise または asdf で Python と uv が入り（asdf の場合は python と uv のプラグインも追加します）、uv で `.venv` に依存パッケージが入ります。
 コマンドはすべて `make` から実行します。一覧は `make help` で見られます。引数は `ARGS=` で渡します。
 
 ## macOS の権限設定（最初に 1 回）
@@ -138,7 +140,7 @@ make bot ARGS="--max-clicks 10"
 
 ```
 Makefile                よく使うコマンド（make ...）
-mise.toml               Python と uv のバージョン
+.tool-versions          Python と uv のバージョン（mise / asdf 共通）
 pyproject.toml          依存パッケージとコマンド定義
 config.toml             探すボタン画像と動作の設定
 images/                 ボタン画像

@@ -1,7 +1,23 @@
 # 使い方は `make help`
 # 引数は ARGS で渡す: make capture ARGS=retry2 / make bot ARGS=--dry-run
 
-UV := mise exec -- uv
+# バージョンは .tool-versions で固定（mise と asdf のどちらでも読める）
+# mise があれば mise、なければ asdf を使う
+ifneq ($(shell command -v mise),)
+  VM := mise
+  UV := mise exec -- uv
+else ifneq ($(shell command -v asdf),)
+  VM := asdf
+  UV := asdf exec uv
+else
+  $(error mise か asdf をインストールしてください（README の「必要なもの」を参照）)
+endif
+
+# uv には .tool-versions で入れた Python のパスを直接渡す
+# (asdf の shims に頼らず、インストール先から直接指定する。パスはコマンド実行時に調べる)
+UV := UV_PYTHON="$$($(VM) where python)/bin/python3" $(UV)
+export UV_PYTHON_DOWNLOADS := never
+
 ARGS ?=
 
 .DEFAULT_GOAL := help
@@ -11,8 +27,14 @@ help: ## コマンド一覧
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
 
 setup: ## Python と uv を入れて依存パッケージをインストール
-	mise trust -q
-	mise install
+ifeq ($(VM),asdf)
+	asdf plugin add python || true
+	asdf plugin add uv || true
+endif
+	$(VM) install
+ifeq ($(VM),asdf)
+	asdf reshim
+endif
 	$(UV) sync
 
 check: ## 権限とウィンドウ検出の確認
