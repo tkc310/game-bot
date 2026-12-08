@@ -14,8 +14,8 @@ else
 endif
 
 # uv には .tool-versions で入れた Python のパスを直接渡す
-# (asdf の shims が PATH になくても動くように。パスはコマンド実行時に調べる)
-UV := UV_PYTHON="$$($(VM) which python)" $(UV)
+# (asdf の shims に頼らず、インストール先から直接指定する。パスはコマンド実行時に調べる)
+UV := UV_PYTHON="$$($(VM) where python)/bin/python3" $(UV)
 export UV_PYTHON_DOWNLOADS := never
 
 ARGS ?=
@@ -32,6 +32,9 @@ ifeq ($(VM),asdf)
 	asdf plugin add uv || true
 endif
 	$(VM) install
+ifeq ($(VM),asdf)
+	asdf reshim
+endif
 	$(UV) sync
 
 check: ## 権限とウィンドウ検出の確認
