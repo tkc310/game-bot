@@ -1,0 +1,22 @@
+[project]
+name = "game-ctrl"
+version = "0.1.0"
+description = "macOS の iPhone ミラーリングに映したゲームを画像認識で自動操作する"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pyautogui>=0.9.54",
+    "opencv-python>=4.10",
+    "pillow>=10.4",
+    "pyobjc-framework-quartz>=10.3",
+]
+
+[project.scripts]
+game-ctrl-bot = "game_ctrl.bot:main"
+game-ctrl-capture = "game_ctrl.capture:main"
+game-ctrl-check = "game_ctrl.check:main"
+game-ctrl-clicktest = "game_ctrl.clicktest:main"
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"

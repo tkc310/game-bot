@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+images/screen_*.png
+images/debug.png
