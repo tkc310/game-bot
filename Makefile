@@ -15,7 +15,8 @@ endif
 
 # uv には .tool-versions で入れた Python のパスを直接渡す
 # (asdf の shims に頼らず、インストール先から直接指定する。パスはコマンド実行時に調べる)
-UV := UV_PYTHON="$$($(VM) where python)/bin/python3" $(UV)
+# 先頭に env を付けて、caffeinate などの後ろに置いても環境変数として渡るようにする
+UV := env UV_PYTHON="$$($(VM) where python)/bin/python3" $(UV)
 export UV_PYTHON_DOWNLOADS := never
 
 ARGS ?=
